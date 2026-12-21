@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.pcap
+*.pcapng
+*.evtx
+*.pem
+*.key
+*.pfx
+/private/
+/evidence/
+.DS_Store
