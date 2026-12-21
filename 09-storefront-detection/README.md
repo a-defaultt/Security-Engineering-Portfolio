@@ -28,6 +28,10 @@ flowchart TD
 | A retailer uses official product photos under its own identity | Shared imagery can be legitimate | Check the relationship before reporting |
 | A shop claims to be official but provides conflicting business details | The identity claim needs corroboration | Preserve a review record and escalate privately |
 
+## Timing a report
+
+I added the time of the first support report to the tracker. This lets a reviewer distinguish when a customer-facing team first raised a concern from when automation discovered the site. The distinction matters when checking whether monitoring provided an earlier warning.
+
 ## An experiment I decided against
 
 I evaluated whether shared filenames and image fingerprints could find copies that omitted the brand name. Product images were often renamed or hosted elsewhere, while generic template images connected unrelated merchants. I left that discovery method out of the deployed workflow. A high match count would have added work without reliably locating the intended stores.

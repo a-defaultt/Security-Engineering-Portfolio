@@ -36,7 +36,9 @@ I used a shared feed so publication could run independently of investigation. Th
 
 In the operational design, detectors consumed selected indicators and the SIEM sent sightings back to the intelligence platform. Publication of a reviewed case was demonstrated manually. Automatic publication on every case closure remained a proposal in the reviewed record.
 
-One release addressed an important mismatch. A detector could still reference an indicator that had already been retired upstream. We tested an active match and a retired match separately. I would keep the observed event available in either case so the analyst can reconstruct what was known at that time.
+A device returning after time offline can still match a retired indicator. I worked on a rule that lowers the priority of a retired match while preserving the original evidence. The release notes record separate active and retired rule checks. Those checks alone cannot establish whether the feed refresh reached every consumer.
+
+For an end-to-end acceptance test, I would take a fictional indicator through publication and retirement, reconnect a lab consumer, and compare the loaded state with the next alert. That final transition remains a verification step.
 
 **Synthetic trace.** Indicator I-7 enters a failed batch, appears again on retry and reaches the feed once. A later event matches I-7. The analyst checks whether the indicator was current when observed before treating it as evidence of compromise.
 

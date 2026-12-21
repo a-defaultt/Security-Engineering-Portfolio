@@ -1,10 +1,8 @@
-# Security engineering portfolio
-
-**Ahmed Slaimia** · Security operations, detection engineering and incident response
+# ![Security Engineering Portfolio by Ahmed Slaimia](assets/oscilloscope.svg)
 
 I build systems that help analysts decide which alerts deserve attention and verify what happened after someone acted. These 13 case studies cover decisions I made, failures I investigated and the evidence I used to judge the outcome.
 
-**Start with a concrete problem** · [A response reached zero agents](04-soar-automation/README.md) · [Two models cleared the same share of noise](06-local-ai-triage/README.md) · [A domain auction looked like a shop](09-storefront-detection/README.md)
+**Start here** · [A response reached zero agents](04-soar-automation/README.md) · [Two models cleared the same share of noise](06-local-ai-triage/README.md) · [A domain auction looked like a shop](09-storefront-detection/README.md)
 
 ## Architecture and engineering
 

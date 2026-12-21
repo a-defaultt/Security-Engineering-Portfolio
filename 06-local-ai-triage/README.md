@@ -37,11 +37,15 @@ The evaluation set contained **155 cases**. There were 109 false positives, 8 be
 
 The closure column is a simulation on the 117 routine cases. These figures come from the recorded evaluation. I excluded a higher-reasoning run that stopped after 139 cases to keep denominators comparable.
 
-## Why the pilot only suggested decisions
+## Why I kept the pilot advisory
 
 Removing same-family examples reduced Qwen4 accuracy from 97% to 83%. The benchmark also had a small escalation sample, synthetic examples from one template and a risk of retrieving decisions made after the test case. A closed-case index naturally overrepresents issues that were easy to close.
 
-I kept analysts responsible for disposition. The pilot attached suggestions and supporting examples while leaving status unchanged. A stronger follow-up would freeze the retrieval index at each case date, hold out whole incident families and compare suggestions against later human decisions.
+I kept analysts responsible for disposition. The overnight pilot adds one suggestion to an open case, including examples that support the proposed verdict. It leaves the case status unchanged. Automatic closure remains a proposal.
+
+A separate investigation assistant can gather context through read-only tools. I narrowed the allowed actions and checked that requests outside that scope were refused. The assistant can recommend follow-up, while an authorized person decides whether to act.
+
+For the next evaluation I would freeze the retrieval index at each case date, hold out whole incident families and compare suggestions against later human decisions.
 
 [Run the scoring example](../lab/README.md) to see two equally accurate classifiers produce different escalation errors on fictional data. The example illustrates the metric and does not reproduce the private benchmark.
 

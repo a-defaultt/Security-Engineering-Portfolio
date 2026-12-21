@@ -42,6 +42,10 @@ flowchart TD
 | Recovery · GridBackup | Snapshot and restore workflow | Check restored content and application behavior |
 | Knowledge base | Reviewed decisions, procedures and lessons | Preserve original evidence under separate access controls |
 
+## A monitoring error I corrected
+
+A remote connectivity check could misclassify an offline client as a failed network exit. I separated the device’s own reachability from the health of the route it was expected to use. Reachable clients passed their self-checks. I leave offline clients outside that claim until they report again.
+
 ## How I would use the map on a shift
 
 Suppose a synthetic device appears online, an analyst receives an alert, and a case exists. The investigator requests a collection and receives an empty result. I would first check whether the request completed on the intended device for the relevant time range. If the collection failed, activity remains unknown. If it completed and found nothing, the narrower conclusion is that this specific collection returned no matching records.

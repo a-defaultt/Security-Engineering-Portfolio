@@ -32,6 +32,8 @@ flowchart TD
 
 The replay suite includes a supply-chain notice without a CVE, an evolving warning that changes priority within one thread, and a version outside the affected range. Historical imports are processed without paging analysts. Those examples test different errors, including missing a relevant warning and repeatedly notifying on the same incident.
 
+A later local revision also considers evidence of exploitation when prioritizing a subset of advisories. I keep that change separate from the remote replay suite because the revision has not been published in the project repository.
+
 ## A hypothetical undisclosed vulnerability
 
 Imagine an application restarts unexpectedly and a separate record shows a policy violation. I would establish whether both observations concern the same service instance, review recent changes, and escalate any verified impact privately. A configuration mistake, a known defect and a previously unknown issue remain competing explanations.

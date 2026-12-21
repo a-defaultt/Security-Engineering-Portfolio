@@ -2,11 +2,11 @@
 
 # Tuning a noisy rule without hiding the next incident
 
-**Detection engineering · Implemented and regression tested**
+**Detection engineering · Deployed attribution and separately documented replay tests**
 
 A security alert attributed a script to an endpoint management tool. The easy way to clear the queue would have been to trust the tool’s name. That would also reduce attention on an event whose command line merely mentioned that tool.
 
-I worked on two checks. First, identify the actual process or its parent from structured fields. Second, corroborate that attribution against a read-only record of work on the same endpoint. An uncertain match keeps the original alert available for review.
+I worked on two checks. First, identify the actual process or its parent from structured fields. Second, corroborate that attribution against a read-only record of work on the same endpoint. The alert card identifies the administrative job when the records agree. I designed the routing so routine matches can go to a digest while sensitive activity still reaches an analyst promptly. Later checks tightened attribution further. I treat the additional hardening as a code change until the deployed revision is confirmed.
 
 ```mermaid
 flowchart TD
@@ -37,10 +37,11 @@ The managed-task check follows a different decision path from an indicator match
 | Historical checkpoint | Recorded result | What it established |
 | --- | --- | --- |
 | Initial noise reduction | 386 log tests passed | The existing fixtures still produced their expected classifications |
-| Later rule release | 645 of 645 log tests passed | Updated classifiers and nearby negative cases passed the larger suite |
+| Targeted filter build | 185 checks and 7 subtests passed | The sandbox could not start the rule replay suite. It ran 0 of 645 cases. |
+| Separate operational record | 645 of 645 replay cases reported as passing | The operations log records a separate run. The local build report cannot verify it independently. |
 | Management provenance check | Matching device attributed, other device unmatched, unrelated event unchanged | The attribution check distinguished those three trials |
 
-These are successive test suites. Adding the two totals would overstate coverage. I also avoided turning a forecast of fewer notifications into a measured result. To estimate the operational benefit, I would compare reviewed alerts per shift and manually sample the downgraded population.
+These are distinct records with overlapping coverage. I keep the environment and scope beside each result. A blocked run is neither a pass nor a failure of the rules themselves. I also avoided turning a forecast of fewer notifications into a measured result. To estimate the operational benefit, I would compare reviewed alerts per shift and manually sample the downgraded population.
 
 **Related code.** [Sentinel’s enrichment tests](https://github.com/a-defaultt/Sentinel/blob/main/tests/test_google_sheets_iocs.py#L60-L91) show a similar testing pattern for a positive indicator match and an unchanged control event. They are separate from the historical log suites.
 
