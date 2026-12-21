@@ -11,6 +11,10 @@ python3 lab/trace_lab.py
 python3 -m unittest discover -s lab -v
 ```
 
+![Offline lab output. The same alert is delivered twice. One score misses a required escalation despite identical overall accuracy.](../assets/lab-output.png)
+
+This capture shows a local run with fictional records. Compare the last two lines. Both sets of predictions get seven answers right, but only one catches both escalations.
+
 ## What to look for
 
 | Exercise | Expected result | Why it matters |

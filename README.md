@@ -2,7 +2,11 @@
 
 I build systems that help analysts decide which alerts deserve attention and verify what happened after someone acted. These 13 case studies cover decisions I made, failures I investigated and the evidence I used to judge the outcome.
 
-**Start here** · [A response reached zero agents](04-soar-automation/README.md) · [Two models cleared the same share of noise](06-local-ai-triage/README.md) · [A domain auction looked like a shop](09-storefront-detection/README.md)
+**[Explore the architecture](ARCHITECTURE.md)** · [Component responsibilities](12-scope-and-coverage/README.md) · [Run the lab](lab/README.md)
+
+[![Seven security operations workflows from event collection to investigation, verification and recovery.](assets/security-architecture.svg)](ARCHITECTURE.md)
+
+**Start with a case** · [A response reached zero agents](04-soar-automation/README.md) · [Two models cleared the same share of noise](06-local-ai-triage/README.md) · [A domain auction looked like a shop](09-storefront-detection/README.md)
 
 ## Architecture and engineering
 
@@ -33,6 +37,8 @@ I build systems that help analysts decide which alerts deserve attention and ver
 | [13 · Early warning before full disclosure](13-pre-disclosure-warning/README.md) | What can a defender do before a CVE or affected range is known? | Advisory replays and a hypothetical escalation |
 
 ## Try the offline lab
+
+[![Offline lab](https://github.com/a-defaultt/Security-Engineering-Portfolio/actions/workflows/offline-lab.yml/badge.svg?branch=main)](https://github.com/a-defaultt/Security-Engineering-Portfolio/actions/workflows/offline-lab.yml)
 
 The [lab](lab/README.md) uses fictional records and Python’s standard library. A webhook retry produces one alert. A response receipt leaves the outcome open until a fresh observation arrives. Two classifiers achieve the same accuracy but miss different numbers of escalations.
 
